@@ -1,0 +1,11 @@
+# binaries
+/bin/
+*.exe
+*.test
+*.out
+# fuzz corpus is fine to commit; coverage files are not
+coverage.*
+# editors
+.idea/
+.vscode/
+.DS_Store
