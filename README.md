@@ -4,6 +4,7 @@ My hands-on path to learning Go, written for someone who already knows how to pr
 
 - **[PLAN.md](PLAN.md)** — the 8-week schedule, key ideas per week, and resources.
 - **[exercises/](exercises)** — one folder per topic. Each has stub functions and a test suite. Make the tests pass.
+- **[docs/](docs/README.md)** — the deep guide: fundamentals, how Go is built (compiler, linker, what it's written in), the runtime (scheduler, GC, memory), data structure internals, memory model, generics, cross-compilation.
 - **[projects/](projects)** — three capstone specs: a CLI tool, a REST API, and a concurrent worker.
 
 ## How to use this repo
