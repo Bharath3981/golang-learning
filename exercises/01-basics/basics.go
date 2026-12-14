@@ -1,7 +1,7 @@
 // Package basics covers Week 1: functions, multiple returns, variadics,
 // zero values, switch, and defer.
 //
-// Replace each TODO body so that `go test ./exercises/01-basics/` passes.
+// Replace each TODO body with a working implementation.
 package basics
 
 import "errors"

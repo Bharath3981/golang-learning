@@ -20,7 +20,7 @@ func (r Rectangle) Area() float64 {
 
 // Scale multiplies both sides by f IN PLACE.
 // TODO: this needs to mutate the receiver. Change the receiver type so the
-// test passes, and make sure you understand why.
+// change sticks, and make sure you understand why.
 func (r Rectangle) Scale(f float64) {
 	r.Width *= f
 	r.Height *= f

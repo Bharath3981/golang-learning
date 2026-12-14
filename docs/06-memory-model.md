@@ -85,15 +85,14 @@ memory-safe language**. Never ship known races.
 ## 6.5 The race detector
 
 ```sh
-go test -race ./...
 go run -race .
 go build -race   # instrumented binary, for staging/canary environments
 ```
 
 It instruments every memory access (ThreadSanitizer-based runtime) and reports
 races that **actually happen** during the run, with both stack traces. No false
-positives, but it can only catch races your tests exercise. Overhead is roughly
-2 to 20x CPU and 5 to 10x memory, so it's for tests and staging, not production.
+positives, but it can only catch races your runs exercise. Overhead is roughly
+2 to 20x CPU and 5 to 10x memory, so it's for development and staging, not production.
 It needs cgo on most platforms (and supports linux/riscv64 since Go 1.26).
 
 ## 6.6 Choosing a tool

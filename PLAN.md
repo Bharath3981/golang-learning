@@ -6,8 +6,8 @@ system, error handling, slices, interfaces, concurrency, and the tooling.
 
 **Pace:** 8 weeks at roughly 5–7 hours/week. Compress or stretch freely.
 **Method:** read a little, then go straight to the exercises. Every exercise
-folder has stub functions and a test file. You're done with a folder when
-`go test ./exercises/<folder>/...` passes and `go vet ./...` is clean.
+folder has stub functions with TODOs. You're done with a folder when every
+TODO is implemented, `go build ./...` succeeds, and `go vet ./...` is clean.
 
 ---
 
@@ -16,13 +16,13 @@ folder has stub functions and a test file. You're done with a folder when
 - Install the latest stable Go from <https://go.dev/dl/> and check `go version`.
 - Editor: VS Code + the official **Go** extension (installs `gopls`), or GoLand.
 - Turn on format-on-save (`gofmt`/`goimports`). In Go, formatting is not a debate.
-- Clone this repo and run `go test ./...` — everything should *fail*. That's your to-do list.
+- Clone this repo and run `go build ./...` and `go vet ./...` to check your setup.
 
 ## Week 1 — Toolchain, packages, and the basic type system
 
 **Read:** [A Tour of Go](https://go.dev/tour/) — *Basics* section (fast for you, ~1–2 h).
 **Key ideas coming from other languages:**
-- One binary toolchain: `go run`, `go build`, `go test`, `go vet`, `go fmt`, `go mod`.
+- One binary toolchain: `go run`, `go build`, `go vet`, `go fmt`, `go mod`.
 - Packages = directories. Exported names start with an **Uppercase** letter; there's no `public`/`private`.
 - Zero values: every type has a usable default (`0`, `""`, `nil`, empty struct). No "undefined".
 - `:=` declares and infers; `var` for zero-value or package-level declarations.
@@ -65,16 +65,14 @@ folder has stub functions and a test file. You're done with a folder when
 
 **Exercises:** [`exercises/04-interfaces`](exercises/04-interfaces), [`exercises/05-errors`](exercises/05-errors)
 
-## Week 5 — Generics, testing, and tooling
+## Week 5 — Generics and tooling
 
-**Read:** [Tutorial: Generics](https://go.dev/doc/tutorial/generics); [`testing` package docs](https://pkg.go.dev/testing); [Go Wiki: Table-driven tests](https://go.dev/wiki/TableDrivenTests).
+**Read:** [Tutorial: Generics](https://go.dev/doc/tutorial/generics).
 **Key ideas:**
 - Type parameters with constraints (`any`, `comparable`, `cmp.Ordered`, custom unions). Use generics for containers and algorithms, not everywhere.
-- **Table-driven tests** and `t.Run` subtests are the standard style.
-- Benchmarks (`func BenchmarkX(b *testing.B)`), examples (`func ExampleX()`), fuzzing (`func FuzzX(f *testing.F)`).
-- `go test -race`, `go test -cover`, `go vet`, and optionally `staticcheck` / `golangci-lint`.
+- `go vet`, and optionally `staticcheck` / `golangci-lint`.
 
-**Exercises:** [`exercises/06-generics`](exercises/06-generics), [`exercises/07-testing`](exercises/07-testing)
+**Exercises:** [`exercises/06-generics`](exercises/06-generics)
 **Start capstone 1:** [`projects/01-cli-tool`](projects/01-cli-tool)
 
 ## Week 6 — Concurrency: goroutines, channels, sync
@@ -85,7 +83,7 @@ folder has stub functions and a test file. You're done with a folder when
 - Unbuffered channels synchronize; buffered channels decouple. The sender closes, never the receiver.
 - `select` for multiplexing and timeouts.
 - `sync.WaitGroup`, `sync.Mutex`, `sync.Once`, and `errgroup` (`golang.org/x/sync/errgroup`).
-- Always run concurrent code with `go test -race`.
+- Build and run concurrent code with the race detector: `go run -race` / `go build -race`.
 
 **Exercises:** [`exercises/08-concurrency`](exercises/08-concurrency)
 
@@ -96,7 +94,7 @@ folder has stub functions and a test file. You're done with a folder when
 - `context.Context` is the first parameter of anything that does I/O or may be cancelled. Never store it in a struct.
 - `io.Reader` / `io.Writer` composition: files, network, buffers, gzip all plug together.
 - The standard library HTTP server is production-grade; you often don't need a framework.
-- `encoding/json`, `httptest` for handler tests.
+- `encoding/json` for request and response bodies.
 
 **Exercises:** [`exercises/09-context`](exercises/09-context), [`exercises/10-http`](exercises/10-http)
 **Start capstone 2:** [`projects/02-rest-api`](projects/02-rest-api)
@@ -106,7 +104,7 @@ folder has stub functions and a test file. You're done with a folder when
 - Build [`projects/03-concurrent-worker`](projects/03-concurrent-worker).
 - Read [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments) and fix anything in your capstones that violates it.
 - Read [Google Go Style Guide — Decisions](https://google.github.io/styleguide/go/decisions) for deeper idiom questions.
-- Run `go vet ./...`, `go test -race ./...`, and a linter on everything.
+- Run `go vet ./...` and a linter on everything.
 
 ---
 
@@ -114,8 +112,8 @@ folder has stub functions and a test file. You're done with a folder when
 
 | # | Project | What it exercises |
 |---|---------|-------------------|
-| 1 | [`cli-tool`](projects/01-cli-tool) — a `wc`/`grep`-style file stats CLI | flags, `os`, `bufio`, `io.Reader`, errors, exit codes, tests |
-| 2 | [`rest-api`](projects/02-rest-api) — a TODO/bookmarks JSON API | `net/http`, routing, JSON, interfaces for storage, `httptest`, `context`, graceful shutdown |
+| 1 | [`cli-tool`](projects/01-cli-tool) — a `wc`/`grep`-style file stats CLI | flags, `os`, `bufio`, `io.Reader`, errors, exit codes |
+| 2 | [`rest-api`](projects/02-rest-api) — a TODO/bookmarks JSON API | `net/http`, routing, JSON, interfaces for storage, `context`, graceful shutdown |
 | 3 | [`concurrent-worker`](projects/03-concurrent-worker) — a concurrent URL checker / job pool | goroutines, channels, worker pools, rate limiting, cancellation, `-race` |
 
 ## Gotchas checklist (come back to this)
@@ -154,7 +152,7 @@ folder has stub functions and a test file. You're done with a folder when
 | 2 | Structs & methods | [ ] | |
 | 3 | Slices, maps, strings | [ ] | |
 | 4 | Interfaces & errors | [ ] | |
-| 5 | Generics & testing | [ ] | |
+| 5 | Generics & tooling | [ ] | |
 | 6 | Concurrency | [ ] | |
 | 7 | context & HTTP | [ ] | |
 | 8 | Capstone 3 & polish | [ ] | |

@@ -228,7 +228,7 @@ Slogan: *"Don't communicate by sharing memory; share memory by communicating."*
 Use channels to transfer ownership and signal; use `sync.Mutex`, `sync.WaitGroup`
 (and `wg.Go(f)`, 1.25), `sync.Once`, `sync/atomic` when a lock is simpler. Use
 `context.Context` for cancellation and deadlines across API boundaries. Always
-run concurrent tests with `-race`.
+run concurrent code with `-race` while developing.
 
 How it really works: [doc 3](03-runtime-scheduler.md) (scheduler, channels) and
 [doc 6](06-memory-model.md) (what is and is not synchronized).
@@ -269,7 +269,7 @@ Implementation details and performance trade-offs: [doc 7](07-generics.md).
 ```sh
 go run .                  # compile to a temp dir and run
 go build ./...            # compile everything (only main packages produce binaries)
-go test ./... -race       # tests, with the race detector
+go run -race .           # run with the race detector
 go vet ./...              # static checks
 gofmt -w . / go fmt ./... # canonical formatting (not optional, culturally)
 go mod tidy               # sync go.mod/go.sum with imports

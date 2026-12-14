@@ -26,7 +26,7 @@ so you can tell what applies to an older toolchain.
   your .go files
        |
        v
-  +------------------- go command (go build / run / test) -------------------+
+  +------------------- go command (go build / run / vet) --------------------+
   |  resolve modules (go.mod, go.sum, module cache, proxy)                    |
   |  build package graph, check build cache (content hashes)                  |
   |                                                                           |

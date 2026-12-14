@@ -32,7 +32,7 @@ want for most services. If you need cgo, set `CC` to a cross compiler (e.g.
 //go:build linux && amd64
 ```
 
-or by filename: `poll_linux.go`, `asm_arm64.s`, `foo_windows_test.go`.
+or by filename: `poll_linux.go`, `asm_arm64.s`, `foo_windows.go`.
 
 Platform notes for current releases: Go 1.27 requires macOS 13 Ventura or newer;
 Go 1.26 removed the 32-bit windows/arm port.
@@ -112,7 +112,6 @@ go http.ListenAndServe("localhost:6060", nil)
 ```
 
 ```sh
-go test -bench . -benchmem -cpuprofile cpu.out -memprofile mem.out ./pkg
 go tool pprof -http=:8080 cpu.out     # flame graph is the default view (1.26+)
 go tool pprof http://localhost:6060/debug/pprof/heap
 curl -o trace.out 'http://localhost:6060/debug/pprof/trace?seconds=5'
@@ -125,14 +124,15 @@ Profiles: `profile` (CPU), `heap`, `allocs`, `goroutine`, `block`, `mutex`,
 
 ### A suggested exploration exercise
 
-On this repo, once `exercises/08-concurrency` passes:
+On this repo, once `exercises/08-concurrency` is implemented:
 
-1. `go test -race ./exercises/08-concurrency/` and read any report end to end.
+1. Call it from a small `main` package, run it with `go run -race .`, and read
+   any report end to end.
 2. `go build -gcflags='-m' ./exercises/...` and find three values that escape.
-   Change one so it doesn't, and confirm with `-benchmem`.
-3. Write a benchmark that appends to a slice without preallocation, then with
-   `make([]T, 0, n)`, and compare `allocs/op`.
-4. Run `go test -trace trace.out` on the worker pool and open it with
+   Change one so it doesn't, and confirm with the `-m` output again.
+3. Append to a slice without preallocation, then with `make([]T, 0, n)`, and
+   compare the two in a heap profile.
+4. Capture a trace of the worker pool via `/debug/pprof/trace` and open it with
    `go tool trace` to watch goroutines move between Ps.
 5. Build `projects/` binaries for three `GOOS/GOARCH` pairs and compare sizes
    with and without `-ldflags='-s -w'`.

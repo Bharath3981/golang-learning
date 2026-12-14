@@ -211,7 +211,7 @@ GODEBUG=gctrace=1 ./app
 ## 4.5 Practical rules that fall out of this
 
 1. **Allocation rate drives GC cost.** Fewer heap allocations = less GC work.
-   Measure with `go test -bench . -benchmem` (`allocs/op`) and the heap profile.
+   Measure with the heap and allocs profiles (`go tool pprof`).
 2. **Pointer-free data is cheaper.** `[]int64` or `[]byte` is never scanned.
    A `[]*Thing` with a million entries is a million pointers to trace.
 3. **Preallocate** slices and maps when you know the size: `make([]T, 0, n)`.

@@ -140,8 +140,7 @@ go build -ldflags='-s -w -X main.version=1.2.3'  # linker: strip symbols/DWARF, 
 ```
 
 Because the cache is keyed on **content**, not timestamps, rebuilding after
-touching a file without changing it is instant, and `go test` reuses cached test
-results when nothing relevant changed (`(cached)` in the output).
+touching a file without changing it is instant.
 
 ### Modules in one diagram
 

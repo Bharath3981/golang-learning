@@ -1,10 +1,13 @@
 # Week 6 — Concurrency
 
-Implement `concurrency.go`, then **always** run:
+Implement `concurrency.go`, then check it compiles and vets cleanly:
 
 ```sh
-go test -race ./exercises/08-concurrency/ -v
+go build ./exercises/08-concurrency/
+go vet ./exercises/08-concurrency/
 ```
+
+When you call this code from a `main` package, run it with `go run -race` to catch data races.
 
 | Function | Pattern |
 |----------|---------|

@@ -25,7 +25,8 @@ func Chunk(in []int, size int) [][]int {
 
 // AppendSafe returns base with v appended, WITHOUT ever writing into
 // base's backing array (even when base has spare capacity).
-// This is the classic slice-aliasing trap — read the test to see why.
+// This is the classic slice-aliasing trap: two appends to the same base
+// can clobber each other when cap > len.
 func AppendSafe(base []int, v int) []int {
 	// TODO
 	return nil

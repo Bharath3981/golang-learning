@@ -1,6 +1,6 @@
 # Week 4b — Errors
 
-Implement `errors.go`, run `go test ./exercises/05-errors/ -v`.
+Implement `errors.go`.
 
 Go has no exceptions. Errors are ordinary values returned as the last result:
 
