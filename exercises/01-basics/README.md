@@ -3,7 +3,7 @@
 Implement the TODOs in `basics.go`, then:
 
 ```sh
-go test ./exercises/01-basics/ -v
+go build ./exercises/01-basics/
 go vet ./exercises/01-basics/
 ```
 

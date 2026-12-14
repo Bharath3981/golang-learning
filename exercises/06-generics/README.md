@@ -1,6 +1,6 @@
 # Week 5a — Generics
 
-Implement `generics.go`, run `go test ./exercises/06-generics/ -v`.
+Implement `generics.go`.
 
 - Type parameters go in square brackets: `func Map[T, U any](...)`.
 - Constraints are interfaces: `any`, `comparable` (usable as map key / with `==`), `cmp.Ordered` (supports `<`).

@@ -1,6 +1,6 @@
 # Week 3 — Slices, maps, strings
 
-Implement `collections.go`, run `go test ./exercises/03-slices-maps-strings/ -v`.
+Implement `collections.go`.
 
 Before starting, read [Go Slices: usage and internals](https://go.dev/blog/slices-intro). Then:
 

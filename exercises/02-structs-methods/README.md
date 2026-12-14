@@ -1,6 +1,6 @@
 # Week 2 — Structs, methods, composition
 
-Implement the TODOs in `structs.go` and run `go test ./exercises/02-structs-methods/ -v`.
+Implement the TODOs in `structs.go`.
 
 - `Rectangle.Scale` is deliberately broken: it has a **value receiver**, so it mutates a copy. Fix it.
 - `Account` hides `balance` (lowercase = unexported). Other packages can't touch it directly.

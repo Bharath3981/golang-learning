@@ -18,7 +18,6 @@ A JSON API for saving and tagging bookmarks, using only the standard library.
 - Middleware: request logging with `log/slog` (method, path, status, duration) and panic recovery.
 - Config from env vars (`PORT`, default `8080`).
 - **Graceful shutdown**: on SIGINT/SIGTERM (`signal.NotifyContext`), call `srv.Shutdown(ctx)` with a timeout.
-- Handler tests with `httptest`; store tests separately.
 
 ## Suggested layout
 ```
@@ -28,7 +27,6 @@ projects/02-rest-api/
   internal/store/memory.go          # in-memory Store
   internal/httpapi/handlers.go      # handlers + routes
   internal/httpapi/middleware.go
-  internal/httpapi/handlers_test.go
 ```
 (`internal/` packages can't be imported from outside this module — Go-enforced encapsulation.)
 

@@ -1,5 +1,5 @@
 // Package server covers Week 7: net/http, routing with Go 1.22+ patterns,
-// JSON encoding, and handler testing with httptest.
+// and JSON encoding.
 package server
 
 import "net/http"

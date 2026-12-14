@@ -1,6 +1,6 @@
 # Week 7a — context
 
-Implement `ctx.go`, run `go test -race ./exercises/09-context/ -v`.
+Implement `ctx.go`.
 
 - `ctx context.Context` is the **first parameter** of anything that blocks, does I/O, or can be cancelled.
 - Never store a context in a struct; pass it down the call chain.

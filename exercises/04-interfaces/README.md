@@ -1,6 +1,6 @@
 # Week 4a — Interfaces
 
-Implement `interfaces.go`, run `go test ./exercises/04-interfaces/ -v`.
+Implement `interfaces.go`.
 
 - There is no `implements` keyword. Adding `Area()` and `Perimeter()` to `Circle` is all it takes.
 - `var _ Shape = Circle{}` is the idiomatic **compile-time** check that a type satisfies an interface.

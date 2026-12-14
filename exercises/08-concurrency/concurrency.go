@@ -1,9 +1,9 @@
 // Package concurrency covers Week 6: goroutines, channels, select,
 // sync.WaitGroup, sync.Mutex, and worker pools.
 //
-// Always run these tests with the race detector:
+// Run any program that uses this package with the race detector:
 //
-//	go test -race ./exercises/08-concurrency/
+//	go run -race ./path/to/your/main
 package concurrency
 
 import "sync"
